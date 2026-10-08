@@ -188,6 +188,6 @@ func sendWorkerUpstreamRequest(incoming *http.Request, upstream string, body []b
 		return nil, err
 	}
 	copyRequestHeaders(req.Header, incoming.Header)
-	req.Header.Set("Authorization", "Bearer "+accessToken)
+	setUpstreamAuth(req.Header, accessToken)
 	return runtimeClient.Do(req)
 }

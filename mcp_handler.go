@@ -145,7 +145,7 @@ func mcpAskGrok(ctx context.Context, in askGrokInput) (askGrokOutput, error) {
 	if err != nil {
 		return askGrokOutput{}, fmt.Errorf("failed to create upstream request: %w", err)
 	}
-	req.Header.Set("Authorization", "Bearer "+tokens.AccessToken)
+	setUpstreamAuth(req.Header, tokens.AccessToken)
 	req.Header.Set("Content-Type", "application/json")
 
 	apiCallStart := time.Now()

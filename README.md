@@ -1,6 +1,6 @@
 # Grok OAuth Proxy
 
-Grok OAuth Proxy lets OpenAI-compatible clients use the xAI API through a SuperGrok subscription. It runs on your machine, handles the browser login and token refresh, and forwards requests to `api.x.ai` with the current OAuth token.
+Grok OAuth Proxy lets OpenAI-compatible clients use the xAI API through a SuperGrok subscription. It runs on your machine, handles the browser login and token refresh, and forwards requests to the Grok CLI API (`cli-chat-proxy.grok.com`) with the current OAuth token.
 
 It also provides an MCP server at `/mcp`. Agents can use it to discover the Grok model IDs exposed by the proxy and send one-shot prompts without configuring an OpenAI API client.
 
@@ -146,6 +146,7 @@ The proxy forwards xAI API paths, including:
 | Endpoint | Purpose |
 | --- | --- |
 | `POST /v1/chat/completions` | OpenAI-compatible chat completions |
+| `POST /v1/responses` | OpenAI-compatible Responses API |
 | `GET /v1/models` | Upstream models plus proxy-provided model entries |
 | `POST /mcp` | Stateless MCP server with `ask_grok` and `ask_grok_models` |
 | `GET /login` | Start the browser login |

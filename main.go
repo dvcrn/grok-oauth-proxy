@@ -207,7 +207,7 @@ func handleProxy(p *httputil.ReverseProxy) http.HandlerFunc {
 
 		headers := make(http.Header)
 		copyRequestHeaders(headers, r.Header)
-		headers.Set("Authorization", "Bearer "+tokens.AccessToken)
+		setUpstreamAuth(headers, tokens.AccessToken)
 		r.Header = headers
 
 		// Serve the request via proxy

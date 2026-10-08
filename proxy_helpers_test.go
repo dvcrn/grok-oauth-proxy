@@ -15,9 +15,21 @@ func TestWorkerUpstreamURL(t *testing.T) {
 	if err != nil {
 		t.Fatalf("workerUpstreamURL() error = %v", err)
 	}
-	want := "https://api.x.ai/v1/chat/completions?foo=bar"
+	want := "https://cli-chat-proxy.grok.com/v1/chat/completions?foo=bar"
 	if got != want {
 		t.Errorf("workerUpstreamURL() = %q, want %q", got, want)
+	}
+}
+
+func TestSetUpstreamAuthOverridesClientValues(t *testing.T) {
+	header := http.Header{"X-Grok-Client-Version": {"0.0.1"}}
+	setUpstreamAuth(header, "access-token")
+
+	if got := header.Get("Authorization"); got != "Bearer access-token" {
+		t.Errorf("Authorization = %q", got)
+	}
+	if got := header.Values("X-Grok-Client-Version"); len(got) != 1 || got[0] != grokClientVersion {
+		t.Errorf("X-Grok-Client-Version = %v, want [%s]", got, grokClientVersion)
 	}
 }
 

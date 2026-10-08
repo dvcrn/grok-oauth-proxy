@@ -94,7 +94,7 @@ func fetchModels(ctx context.Context, accessToken string) (int, []byte, error) {
 	if err != nil {
 		return 0, nil, fmt.Errorf("create upstream models request: %w", err)
 	}
-	req.Header.Set("Authorization", "Bearer "+accessToken)
+	setUpstreamAuth(req.Header, accessToken)
 
 	resp, err := runtimeClient.Do(req)
 	if err != nil {

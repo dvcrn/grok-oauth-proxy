@@ -15,11 +15,13 @@ import (
 )
 
 const (
-	clientID           = "b1a00492-073a-47ea-816f-4c329264a828"
-	scope              = "openid profile email offline_access grok-cli:access api:access"
-	deviceCodeURL      = "https://auth.x.ai/oauth2/device/code"
-	tokenURL           = "https://auth.x.ai/oauth2/token"
-	apiURL             = "https://api.x.ai/v1"
+	clientID      = "b1a00492-073a-47ea-816f-4c329264a828"
+	scope         = "openid profile email offline_access grok-cli:access api:access"
+	deviceCodeURL = "https://auth.x.ai/oauth2/device/code"
+	tokenURL      = "https://auth.x.ai/oauth2/token"
+	apiURL        = "https://cli-chat-proxy.grok.com/v1"
+	// cli-chat-proxy answers 426 unless the client reports Grok CLI 1.0.13 or later.
+	grokClientVersion  = "1.0.46"
 	refreshSkew        = 5 * time.Minute
 	oauthTimeout       = 30 * time.Second
 	oauthResponseLimit = 1 << 20
@@ -183,6 +185,11 @@ func refreshAndSave(tokens *AuthTokens) (*AuthTokens, error) {
 		return nil, fmt.Errorf("%w: save refreshed tokens: %v", errTokenRefreshFailed, err)
 	}
 	return newTokens, nil
+}
+
+func setUpstreamAuth(header http.Header, accessToken string) {
+	header.Set("Authorization", "Bearer "+accessToken)
+	header.Set("X-Grok-Client-Version", grokClientVersion)
 }
 
 func ensureAccessToken(w http.ResponseWriter) (*AuthTokens, bool) {
